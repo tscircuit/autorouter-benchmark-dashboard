@@ -255,7 +255,7 @@ function formatDuration(value) {
   if (!Number.isFinite(value))
     throw new Error("Cannot format a non-finite duration")
   if (Math.abs(value) >= 1000) return (value / 1000).toFixed(2) + " s"
-  return value.toFixed(value < 100 ? 1 : 0) + " ms"
+  return value.toFixed(Math.abs(value) < 100 ? 1 : 0) + " ms"
 }
 
 function formatMetricValue(metric, value) {
@@ -1578,7 +1578,7 @@ async function buildSelectedSummary() {
         " vs previous)",
     )
   }
-  return lines.join("\\n")
+  return lines.join("\n")
 }
 
 function setupTheme() {
